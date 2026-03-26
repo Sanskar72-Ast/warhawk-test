@@ -1,0 +1,56 @@
+{
+  "quests": [
+    {
+      "id": "kindling_rebellion",
+      "title": "Kindling the Rebellion",
+      "description": "Meet the rebel scout and sabotage two guard posts.",
+      "giver_npc_id": "rebel_scout",
+      "steps": [
+        {
+          "id": "meet_iria",
+          "description": "Speak with Iria",
+          "type": "talk_to",
+          "target_id": "rebel_scout",
+          "position": null,
+          "count": 1
+        },
+        {
+          "id": "defeat_guards",
+          "description": "Defeat two royal guards",
+          "type": "kill",
+          "target_id": "royal_guard",
+          "position": null,
+          "count": 2
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "faction_change": {
+          "rebels": 15
+        }
+      },
+      "prerequisite_quest_id": null
+    }
+  ],
+  "storyline": [
+    {
+      "id": "act_1",
+      "title": "Whispers in the Keep",
+      "description": "A quiet rebellion forms against the crown.",
+      "trigger_condition": "quest_started:kindling_rebellion",
+      "events": []
+    }
+  ],
+  "factions": [
+    {
+      "id": "rebels",
+      "name": "Rebel Cell",
+      "disposition": "fragile"
+    },
+    {
+      "id": "crown",
+      "name": "Royal Crown",
+      "disposition": "hostile"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Q",
+      "description": "d",
+      "giver_npc_id": "n1",
+      "steps": [
+        {
+          "id": "s1",
+          "description": "talk",
+          "type": "talk_to",
+          "target_id": "n1",
+          "position": null,
+          "count": 1
+        }
+      ],
+      "rewards": {},
+      "prerequisite_quest_id": null
+    }
+  ],
+  "storyline": [
+    {
+      "id": "a1",
+      "title": "A",
+      "description": "d",
+      "trigger_condition": "always",
+      "events": []
+    }
+  ],
+  "factions": []
+}

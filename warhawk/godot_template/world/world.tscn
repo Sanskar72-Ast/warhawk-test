@@ -1,0 +1,51 @@
+[gd_scene load_steps=10 format=3 uid="uid://warhawk_world_template"]
+
+[ext_resource type="Script" path="res://world/world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://systems/quest_system.gd" id="4_quest"]
+[ext_resource type="Script" path="res://systems/faction_system.gd" id="5_faction"]
+[ext_resource type="Script" path="res://systems/time_system.gd" id="6_time"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(200, 1, 200)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.5, 0, 0.25, 0.433013, -0.866025, 0.433013, 0.75, 0.5, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Triggers" type="Node3D" parent="."]
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="QuestSystem" type="Node" parent="Systems"]
+script = ExtResource("4_quest")
+
+[node name="FactionSystem" type="Node" parent="Systems"]
+script = ExtResource("5_faction")
+
+[node name="TimeSystem" type="Node" parent="Systems"]
+script = ExtResource("6_time")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

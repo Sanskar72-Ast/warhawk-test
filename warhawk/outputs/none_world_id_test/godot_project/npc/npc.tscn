@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://warhawk_npc"]
+
+[ext_resource type="Script" path="res://npc/npc.gd" id="1_npc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 10.0
+
+[node name="NPC" type="CharacterBody3D"]
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="DetectionArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="DialogueLabel" type="Label3D" parent="."]
+text = ""
+billboard = 1
+position = Vector3(0, 2.2, 0)

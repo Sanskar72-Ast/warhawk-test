@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dy5pwm7wlecch"
+path="res://.godot/imported/splat.glsl-7abed90b5206d0f601a0ee57b00710ee.res"
+
+[deps]
+
+source_file="res://addons/godot_gaussian_splatting/viewer/shaders/splat.glsl"
+dest_files=["res://.godot/imported/splat.glsl-7abed90b5206d0f601a0ee57b00710ee.res"]
+
+[params]
+

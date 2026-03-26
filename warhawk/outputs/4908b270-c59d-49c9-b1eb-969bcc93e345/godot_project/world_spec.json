@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "Warhawk Realm",
+    "genre": "action_rpg",
+    "tone": "The scene is a vibrant, realistic cityscape reminiscent of San Francisco, captured with a dynamic an",
+    "prompt": "a world that is like the city of san francisco\n",
+    "world_id": "4908b270-c59d-49c9-b1eb-969bcc93e345"
+  },
+  "terrain": {
+    "collider_mesh_url": "/Users/sanskarsharma/Downloads/warhawk-test/warhawk/outputs/4908b270-c59d-49c9-b1eb-969bcc93e345/collider.glb",
+    "splat_url": "/Users/sanskarsharma/Downloads/warhawk-test/warhawk/outputs/4908b270-c59d-49c9-b1eb-969bcc93e345/world.spz",
+    "pano_url": "/Users/sanskarsharma/Downloads/warhawk-test/warhawk/outputs/4908b270-c59d-49c9-b1eb-969bcc93e345/pano.jpg",
+    "caption": "The scene is a vibrant, realistic cityscape reminiscent of San Francisco, captured with a dynamic and bustling tone. The urban environment is characterized by steep hills, iconic Victorian and modern architecture, and a palpable sense of energy. The streets are paved with asphalt, showing clear lane markings and crosswalks, indicating active traffic flow. Cable cars, a signature element, traverse the inclines, their distinctive bells adding to the city's auditory tapestry. Buildings of varying heights and styles line the streets, from colorful Victorian houses with intricate detailing and bay windows to sleek, contemporary high-rises with glass facades. Many buildings feature fire escapes crisscrossing their exteriors, a common sight in older urban areas. Lush greenery, including palm trees and well-maintained street trees, punctuates the concrete landscape, providing pockets of natural beauty. The sky above is a mix of clear blue and scattered clouds, suggesting a typical San Francisco day. In the distance, the shimmering expanse of a large body of water, likely the bay, is visible, with a prominent bridge spanning its width, its towers rising majestically. The city's famous hills create dramatic elevation changes, with streets winding and climbing, offering panoramic views at various points. The Victorian houses are clustered on the steeper hills, their vibrant paint schemes standing out against the sky. Modern skyscrapers are concentrated in the flatter downtown areas, forming a dense urban core. The cable car tracks run along the main thoroughfares, ascending and descending the hills. The bridge stretches across the horizon, connecting the city to the land beyond. The 360 scene is faultless.",
+    "world_labs_id": ""
+  },
+  "config": {
+    "time_of_day": "day",
+    "fog_density": 0.05,
+    "fog_color": "#B0C4DE",
+    "ambient_mood": "city",
+    "gravity": -9.8,
+    "sun_energy": 1.0,
+    "sun_color": "#FFF8DC"
+  },
+  "player_spawn": {
+    "x": 0.0,
+    "y": 2.0,
+    "z": 0.0
+  },
+  "npcs": [
+    {
+      "id": "npc_quest_giver",
+      "name": "Evelyn",
+      "position": {
+        "x": -13.54,
+        "y": 0.0,
+        "z": 54.36
+      },
+      "personality": "wise, helpful, observant",
+      "faction": "citizens",
+      "goals": [],
+      "knowledge": [
+        "city layout",
+        "villain location"
+      ],
+      "schedule": {},
+      "dialogue_style": "friendly",
+      "behavior": "idle",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": "npc_quest_giver",
+      "mesh_prompt": "Victorian street vendor with a small stall",
+      "mesh_url": null
+    }
+  ],
+  "enemies": [
+    {
+      "id": "royal_guard_1",
+      "type": "guard",
+      "position": {
+        "x": 22.0,
+        "y": 0.0,
+        "z": -8.0
+      },
+      "aggression": 0.65,
+      "health": 90,
+      "damage": 12,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "royal_guard_2",
+      "type": "guard",
+      "position": {
+        "x": 35.0,
+        "y": 0.0,
+        "z": 18.0
+      },
+      "aggression": 0.72,
+      "health": 100,
+      "damage": 14,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    }
+  ],
+  "items": [],
+  "triggers": [],
+  "quests": [
+    {
+      "id": "kindling_rebellion",
+      "title": "Kindling the Rebellion",
+      "description": "Meet the rebel scout and sabotage two guard posts.",
+      "giver_npc_id": "rebel_scout",
+      "steps": [
+        {
+          "id": "meet_iria",
+          "description": "Speak with Iria",
+          "type": "talk_to",
+          "target_id": "rebel_scout",
+          "position": null,
+          "count": 1
+        },
+        {
+          "id": "defeat_guards",
+          "description": "Defeat two royal guards",
+          "type": "kill",
+          "target_id": "royal_guard",
+          "position": null,
+          "count": 2
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "faction_change": {
+          "rebels": 15
+        }
+      },
+      "prerequisite_quest_id": null
+    }
+  ],
+  "storyline": [
+    {
+      "id": "act_1",
+      "title": "Whispers in the Keep",
+      "description": "A quiet rebellion forms against the crown.",
+      "trigger_condition": "quest_started:kindling_rebellion",
+      "events": []
+    }
+  ],
+  "factions": [
+    {
+      "id": "rebels",
+      "name": "Rebel Cell",
+      "disposition": "fragile"
+    },
+    {
+      "id": "crown",
+      "name": "Royal Crown",
+      "disposition": "hostile"
+    }
+  ]
+}

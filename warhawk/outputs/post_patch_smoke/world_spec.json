@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "Test",
+    "genre": "action_rpg",
+    "tone": "caption",
+    "prompt": "x",
+    "world_id": "post_patch_smoke"
+  },
+  "terrain": {
+    "collider_mesh_url": "",
+    "splat_url": "",
+    "pano_url": "",
+    "caption": "caption",
+    "world_labs_id": ""
+  },
+  "config": {
+    "time_of_day": "dusk",
+    "fog_density": 0.12,
+    "fog_color": "#6b6f76",
+    "ambient_mood": "tense",
+    "gravity": -9.8,
+    "sun_energy": 0.85,
+    "sun_color": "#ffcf9f"
+  },
+  "player_spawn": {
+    "x": 0.0,
+    "y": 2.0,
+    "z": 0.0
+  },
+  "npcs": [
+    {
+      "id": "rebel_scout",
+      "name": "Iria the Scout",
+      "position": {
+        "x": -18.0,
+        "y": 0.0,
+        "z": 12.0
+      },
+      "personality": "wary, principled, sharp",
+      "faction": "rebels",
+      "goals": [
+        "map guard patrols",
+        "recruit allies"
+      ],
+      "knowledge": [
+        "World context: caption",
+        "Player intent: add a boss and npcs"
+      ],
+      "schedule": {},
+      "dialogue_style": "short urgent whispers",
+      "behavior": "guard",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": "rebel_scout",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "npc_npc1",
+      "name": "NPC 2",
+      "position": {
+        "x": -40.0,
+        "y": 0.0,
+        "z": -10.0
+      },
+      "personality": "grounded, alert, adaptive",
+      "faction": "neutral",
+      "goals": [
+        "survive the conflict",
+        "help the player"
+      ],
+      "knowledge": [
+        "Knows local rumors and nearby threats."
+      ],
+      "schedule": {},
+      "dialogue_style": "clear and direct",
+      "behavior": "idle",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": "npc_npc1",
+      "mesh_prompt": null,
+      "mesh_url": null
+    }
+  ],
+  "enemies": [
+    {
+      "id": "royal_guard_1",
+      "type": "guard",
+      "position": {
+        "x": 22.0,
+        "y": 0.0,
+        "z": -8.0
+      },
+      "aggression": 0.65,
+      "health": 90,
+      "damage": 12,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "royal_guard_2",
+      "type": "guard",
+      "position": {
+        "x": 35.0,
+        "y": 0.0,
+        "z": 18.0
+      },
+      "aggression": 0.72,
+      "health": 100,
+      "damage": 14,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "boss_boss1",
+      "type": "boss",
+      "position": {
+        "x": 40.0,
+        "y": 0.0,
+        "z": -20.0
+      },
+      "aggression": 0.9,
+      "health": 350,
+      "damage": 28,
+      "patrol_path": [],
+      "detection_radius": 20.0,
+      "attack_radius": 3.0,
+      "faction": "hostile",
+      "mesh_prompt": "intimidating fantasy boss, high detail armor and silhouette",
+      "mesh_url": null
+    }
+  ],
+  "items": [],
+  "triggers": [],
+  "quests": [
+    {
+      "id": "kindling_rebellion",
+      "title": "Kindling the Rebellion",
+      "description": "Meet the rebel scout and sabotage two guard posts.",
+      "giver_npc_id": "rebel_scout",
+      "steps": [
+        {
+          "id": "meet_iria",
+          "description": "Speak with Iria",
+          "type": "talk_to",
+          "target_id": "rebel_scout",
+          "position": null,
+          "count": 1
+        },
+        {
+          "id": "defeat_guards",
+          "description": "Defeat two royal guards",
+          "type": "kill",
+          "target_id": "royal_guard",
+          "position": null,
+          "count": 2
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "faction_change": {
+          "rebels": 15
+        }
+      },
+      "prerequisite_quest_id": null
+    }
+  ],
+  "storyline": [
+    {
+      "id": "act_1",
+      "title": "Whispers in the Keep",
+      "description": "A quiet rebellion forms against the crown.",
+      "trigger_condition": "quest_started:kindling_rebellion",
+      "events": []
+    }
+  ],
+  "factions": [
+    {
+      "id": "rebels",
+      "name": "Rebel Cell",
+      "disposition": "fragile"
+    },
+    {
+      "id": "crown",
+      "name": "Royal Crown",
+      "disposition": "hostile"
+    }
+  ]
+}

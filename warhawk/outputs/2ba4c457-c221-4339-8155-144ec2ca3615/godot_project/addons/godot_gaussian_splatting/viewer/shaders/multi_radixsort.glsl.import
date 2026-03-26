@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b7vpo4p23buwm"
+path="res://.godot/imported/multi_radixsort.glsl-be4bd9328bcd0b7b70efaac5cf3b3b17.res"
+
+[deps]
+
+source_file="res://addons/godot_gaussian_splatting/viewer/shaders/multi_radixsort.glsl"
+dest_files=["res://.godot/imported/multi_radixsort.glsl-be4bd9328bcd0b7b70efaac5cf3b3b17.res"]
+
+[params]
+

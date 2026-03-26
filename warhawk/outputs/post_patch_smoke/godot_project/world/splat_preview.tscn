@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://warhawk_splat_preview"]
+
+[ext_resource type="PackedScene" path="res://addons/godot_gaussian_splatting/viewer/main.tscn" id="1_splat_viewer"]
+
+[node name="SplatPreview" type="Node3D"]
+
+[node name="Viewer" parent="." instance=ExtResource("1_splat_viewer")]

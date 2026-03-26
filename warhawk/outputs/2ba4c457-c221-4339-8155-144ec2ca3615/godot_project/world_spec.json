@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "Warhawk Realm",
+    "genre": "action_rpg",
+    "tone": "The scene is a vibrant and bustling cityscape of Kyoto, Japan, captured in a realistic style, showca",
+    "prompt": "daytime in the city of kyoto, japan",
+    "world_id": "2ba4c457-c221-4339-8155-144ec2ca3615"
+  },
+  "terrain": {
+    "collider_mesh_url": "/Users/sanskarsharma/Downloads/warhawk-test/warhawk/outputs/2ba4c457-c221-4339-8155-144ec2ca3615/collider.glb",
+    "splat_url": "/Users/sanskarsharma/Downloads/warhawk-test/warhawk/outputs/2ba4c457-c221-4339-8155-144ec2ca3615/world.spz",
+    "pano_url": "/Users/sanskarsharma/Downloads/warhawk-test/warhawk/outputs/2ba4c457-c221-4339-8155-144ec2ca3615/pano.jpg",
+    "caption": "The scene is a vibrant and bustling cityscape of Kyoto, Japan, captured in a realistic style, showcasing the unique blend of traditional architecture and modern urban life under a bright daytime sky. The overall tone is energetic and culturally rich, reflecting the dynamic atmosphere of a major Japanese city. Traditional wooden buildings with intricate tiled roofs stand alongside contemporary structures, creating a harmonious architectural tapestry. Narrow streets, paved with asphalt, are lined with various shops and restaurants, their facades adorned with colorful noren curtains and intricate signage in Japanese characters. Overhead power lines crisscross the sky, a common sight in Japanese cities, adding a layer of urban complexity. Lush green trees and potted plants are interspersed throughout the scene, providing pockets of natural beauty amidst the urban environment. Red torii gates, characteristic of Japanese shrines, are visible in the distance, hinting at the city's rich spiritual heritage. The buildings exhibit a variety of materials, from dark wood and plaster to modern concrete and glass, each contributing to the city's diverse aesthetic. The traditional wooden buildings are positioned closely together, forming continuous street fronts. The modern structures rise taller, often set back slightly from the street. The red torii gates are situated further down the street, appearing as a distinct landmark. The trees and plants are strategically placed along sidewalks and in small courtyards, softening the urban edges. The 360 scene is faultless.",
+    "world_labs_id": ""
+  },
+  "config": {
+    "time_of_day": "day",
+    "fog_density": 0.05,
+    "fog_color": "#a0d8f1",
+    "ambient_mood": "energetic",
+    "gravity": -9.8,
+    "sun_energy": 1.0,
+    "sun_color": "#fff8e1"
+  },
+  "player_spawn": {
+    "x": 54.24,
+    "y": 2.0,
+    "z": 24.56
+  },
+  "npcs": [
+    {
+      "id": "rebel_scout",
+      "name": "Iria the Scout",
+      "position": {
+        "x": -18.0,
+        "y": 0.0,
+        "z": 12.0
+      },
+      "personality": "wary, principled, sharp",
+      "faction": "rebels",
+      "goals": [
+        "map guard patrols",
+        "recruit allies"
+      ],
+      "knowledge": [
+        "World context: The scene is a vibrant and bustling cityscape of Kyoto, Japan, captured in a realistic style, showcasing the unique blen",
+        "Player intent: Build a story-rich action RPG with meaningful factions and one opening quest."
+      ],
+      "schedule": {},
+      "dialogue_style": "short urgent whispers",
+      "behavior": "guard",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": "rebel_scout",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "npc_marker_3",
+      "name": "NPC 3",
+      "position": {
+        "x": 2.54,
+        "y": 0.0,
+        "z": 65.92
+      },
+      "personality": "grounded, alert, adaptive",
+      "faction": "neutral",
+      "goals": [
+        "survive the conflict",
+        "help the player"
+      ],
+      "knowledge": [
+        "Knows local rumors and nearby threats."
+      ],
+      "schedule": {},
+      "dialogue_style": "clear and direct",
+      "behavior": "idle",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": "npc_marker_3",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "npc_marker_4",
+      "name": "NPC 4",
+      "position": {
+        "x": 11.94,
+        "y": 0.0,
+        "z": 65.92
+      },
+      "personality": "grounded, alert, adaptive",
+      "faction": "neutral",
+      "goals": [
+        "survive the conflict",
+        "help the player"
+      ],
+      "knowledge": [
+        "Knows local rumors and nearby threats."
+      ],
+      "schedule": {},
+      "dialogue_style": "clear and direct",
+      "behavior": "idle",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": "npc_marker_4",
+      "mesh_prompt": null,
+      "mesh_url": null
+    }
+  ],
+  "enemies": [
+    {
+      "id": "royal_guard_1",
+      "type": "guard",
+      "position": {
+        "x": 22.0,
+        "y": 0.0,
+        "z": -8.0
+      },
+      "aggression": 0.65,
+      "health": 90,
+      "damage": 12,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "royal_guard_2",
+      "type": "guard",
+      "position": {
+        "x": 35.0,
+        "y": 0.0,
+        "z": 18.0
+      },
+      "aggression": 0.72,
+      "health": 100,
+      "damage": 14,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "boss_marker_1",
+      "type": "boss",
+      "position": {
+        "x": -39.32,
+        "y": 0.0,
+        "z": 13.58
+      },
+      "aggression": 0.9,
+      "health": 350,
+      "damage": 28,
+      "patrol_path": [],
+      "detection_radius": 20.0,
+      "attack_radius": 3.0,
+      "faction": "hostile",
+      "mesh_prompt": "intimidating fantasy boss, high detail armor and silhouette",
+      "mesh_url": null
+    }
+  ],
+  "items": [],
+  "triggers": [],
+  "quests": [
+    {
+      "id": "kindling_rebellion",
+      "title": "Kindling the Rebellion",
+      "description": "Meet the rebel scout and sabotage two guard posts.",
+      "giver_npc_id": "rebel_scout",
+      "steps": [
+        {
+          "id": "meet_iria",
+          "description": "Speak with Iria",
+          "type": "talk_to",
+          "target_id": "rebel_scout",
+          "position": null,
+          "count": 1
+        },
+        {
+          "id": "defeat_guards",
+          "description": "Defeat two royal guards",
+          "type": "kill",
+          "target_id": "royal_guard",
+          "position": null,
+          "count": 2
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "faction_change": {
+          "rebels": 15
+        }
+      },
+      "prerequisite_quest_id": null
+    }
+  ],
+  "storyline": [
+    {
+      "id": "act_1",
+      "title": "Whispers in the Keep",
+      "description": "A quiet rebellion forms against the crown.",
+      "trigger_condition": "quest_started:kindling_rebellion",
+      "events": []
+    }
+  ],
+  "factions": [
+    {
+      "id": "rebels",
+      "name": "Rebel Cell",
+      "disposition": "fragile"
+    },
+    {
+      "id": "crown",
+      "name": "Royal Crown",
+      "disposition": "hostile"
+    }
+  ]
+}

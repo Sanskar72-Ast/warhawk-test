@@ -1,0 +1,90 @@
+[gd_scene load_steps=20 format=3 uid="uid://warhawk_world"]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player_tscn"]
+[ext_resource type="PackedScene" path="res://npc/npc.tscn" id="npc_tscn"]
+[ext_resource type="PackedScene" path="res://enemy/enemy.tscn" id="enemy_tscn"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud_tscn"]
+[ext_resource type="Script" path="res://world/world.gd" id="world_gd"]
+[ext_resource type="Script" path="res://systems/trigger.gd" id="trigger_gd"]
+[ext_resource type="Script" path="res://systems/quest_system.gd" id="quest_gd"]
+[ext_resource type="Script" path="res://systems/faction_system.gd" id="faction_gd"]
+[ext_resource type="Script" path="res://systems/time_system.gd" id="time_gd"]
+
+[ext_resource type="PackedScene" path="res://assets/world/collider.glb" id="collider_mesh"]
+
+
+[sub_resource type="Environment" id="world_env"]
+background_mode = 2
+ambient_light_color = Color(0.3, 0.3, 0.4, 1)
+ambient_light_energy = 0.5
+fog_enabled = true
+fog_density = 0.05
+fog_light_color = Color(0.67, 0.67, 0.67, 1)
+
+
+
+
+[node name="World" type="Node3D"]
+script = ExtResource("world_gd")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("world_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, 30, 0)
+light_energy = 1.0
+light_color = Color(1, 1, 1, 1)
+shadow_enabled = true
+
+
+[node name="ColliderMesh" parent="." instance=ExtResource("collider_mesh")]
+
+
+[node name="Player" parent="." instance=ExtResource("player_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.0, 0.0)
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Evelyn" parent="NPCs" instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.54, 0.0, 54.36)
+npc_id = "npc_quest_giver"
+npc_name = "Evelyn"
+personality = "wise, helpful, observant"
+faction = "citizens"
+behavior_type = "idle"
+detection_radius = 10.0
+
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Enemy_royal_guard_1" parent="Enemies" instance=ExtResource("enemy_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, 0.0, -8.0)
+enemy_type = "guard"
+max_health = 90
+damage = 12
+aggression = 0.65
+detection_radius = 15.0
+attack_radius = 2.0
+
+[node name="Enemy_royal_guard_2" parent="Enemies" instance=ExtResource("enemy_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.0, 0.0, 18.0)
+enemy_type = "guard"
+max_health = 100
+damage = 14
+aggression = 0.72
+detection_radius = 15.0
+attack_radius = 2.0
+
+
+[node name="Triggers" type="Node3D" parent="."]
+
+
+[node name="Systems" type="Node" parent="."]
+[node name="QuestSystem" type="Node" parent="Systems"]
+script = ExtResource("quest_gd")
+[node name="FactionSystem" type="Node" parent="Systems"]
+script = ExtResource("faction_gd")
+[node name="TimeSystem" type="Node" parent="Systems"]
+script = ExtResource("time_gd")
+
+[node name="HUD" parent="." instance=ExtResource("hud_tscn")]

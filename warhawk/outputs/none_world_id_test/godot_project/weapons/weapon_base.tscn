@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://warhawk_weapon_base"]
+
+[ext_resource type="Script" path="res://weapons/weapon_base.gd" id="1_weapon"]
+
+[node name="WeaponBase" type="Node3D"]
+script = ExtResource("1_weapon")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="Muzzle"]
+target_position = Vector3(0, 0, -100)
+enabled = true

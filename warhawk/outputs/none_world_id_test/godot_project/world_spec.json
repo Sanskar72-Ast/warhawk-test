@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "Test",
+    "genre": "action_rpg",
+    "tone": "c",
+    "prompt": "p",
+    "world_id": "none_world_id_test"
+  },
+  "terrain": {
+    "collider_mesh_url": "",
+    "splat_url": "",
+    "pano_url": "",
+    "caption": "c",
+    "world_labs_id": ""
+  },
+  "config": {
+    "time_of_day": "day",
+    "fog_density": 0.1,
+    "fog_color": "#aaaaaa",
+    "ambient_mood": "neutral",
+    "gravity": -9.8,
+    "sun_energy": 1.0,
+    "sun_color": "#ffffff"
+  },
+  "player_spawn": {
+    "x": 0.0,
+    "y": 2.0,
+    "z": 0.0
+  },
+  "npcs": [
+    {
+      "id": "n1",
+      "name": "NPC",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "personality": "wise",
+      "faction": "neutral",
+      "goals": [],
+      "knowledge": [],
+      "schedule": {},
+      "dialogue_style": "",
+      "behavior": "idle",
+      "patrol_points": [],
+      "detection_radius": 10.0,
+      "inworld_character_id": null,
+      "mesh_prompt": null,
+      "mesh_url": null
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e1",
+      "type": "guard",
+      "position": {
+        "x": 3.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "aggression": 0.7,
+      "health": 100,
+      "damage": 10,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    },
+    {
+      "id": "e2",
+      "type": "guard",
+      "position": {
+        "x": 5.0,
+        "y": 0.0,
+        "z": 2.0
+      },
+      "aggression": 0.7,
+      "health": 100,
+      "damage": 10,
+      "patrol_path": [],
+      "detection_radius": 15.0,
+      "attack_radius": 2.0,
+      "faction": "hostile",
+      "mesh_prompt": null,
+      "mesh_url": null
+    }
+  ],
+  "items": [],
+  "triggers": [],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Q",
+      "description": "d",
+      "giver_npc_id": "n1",
+      "steps": [
+        {
+          "id": "s1",
+          "description": "talk",
+          "type": "talk_to",
+          "target_id": "n1",
+          "position": null,
+          "count": 1
+        }
+      ],
+      "rewards": {},
+      "prerequisite_quest_id": null
+    }
+  ],
+  "storyline": [
+    {
+      "id": "a1",
+      "title": "A",
+      "description": "d",
+      "trigger_condition": "always",
+      "events": []
+    }
+  ],
+  "factions": []
+}
